@@ -1,10 +1,7 @@
-# Azure Search Emulator
+# Azure Search (Foundry IQ) Emulator
 [![.NET](https://github.com/feature23/AzureSearchEmulator/actions/workflows/dotnet.yml/badge.svg)](https://github.com/feature23/AzureSearchEmulator/actions/workflows/dotnet.yml)
 
-A local emulator for Azure AI (previously Cognitive) Search Service.
-
-This project is currently a prototype, with work underway to validate it in various real-world scenarios 
-to ensure that it accurately emulates Azure Search as best as possible.
+A local emulator for Foundry IQ search (previously Azure AI Search, previously Azure Cognitive Search, previously Azure Search).
 
 ---
 
