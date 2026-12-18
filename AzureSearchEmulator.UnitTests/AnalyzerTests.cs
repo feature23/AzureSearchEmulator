@@ -147,6 +147,29 @@ public class AnalyzerTests
         Assert.Equal(["resume"], Tokenize(analyzer, "résumé"));
     }
 
+    /// <summary>
+    /// Azure's standard.lucene keeps stop words unless some are configured (issue #118), and so
+    /// does the analyzer applied to a field that names none. Lucene's own ctor default is the
+    /// English stop set, which would make a word such as "it" unsearchable.
+    /// </summary>
+    [Theory]
+    [InlineData("standard")]
+    [InlineData("standard.lucene")]
+    public void StandardAnalyzer_KeepsStopWords(string name)
+    {
+        var analyzer = AnalyzerHelper.TryCreatePredefined(name)!;
+
+        Assert.Equal(["it", "help", "desk"], Tokenize(analyzer, "IT Help Desk"));
+    }
+
+    [Fact]
+    public void DefaultAnalyzer_KeepsStopWords()
+    {
+        var analyzer = AnalyzerHelper.CreateDefault();
+
+        Assert.Equal(["it", "help", "desk"], Tokenize(analyzer, "IT Help Desk"));
+    }
+
     [Fact]
     public void EnglishAnalyzer_Stems()
     {

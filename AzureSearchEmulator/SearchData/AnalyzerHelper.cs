@@ -32,6 +32,7 @@ using Lucene.Net.Analysis.Pt;
 using Lucene.Net.Analysis.Ro;
 using Lucene.Net.Analysis.Ru;
 using Lucene.Net.Analysis.Standard;
+using Lucene.Net.Analysis.Util;
 using Lucene.Net.Analysis.Sv;
 using Lucene.Net.Analysis.Tr;
 using AzureSearchEmulator.Indexing;
@@ -87,7 +88,16 @@ public static class AnalyzerHelper
     /// Azure documents the default as the Standard Lucene analyzer, for both indexing and
     /// searching.
     /// </remarks>
-    public static Analyzer CreateDefault() => new StandardAnalyzer(Version);
+    public static Analyzer CreateDefault() => CreateStandard();
+
+    /// <summary>
+    /// Azure's standard.lucene analyzer, which removes no stop words unless some are configured.
+    /// </summary>
+    /// <remarks>
+    /// Lucene's own <see cref="StandardAnalyzer"/> constructor defaults to the English stop set,
+    /// which would make words such as "it" unsearchable.
+    /// </remarks>
+    private static StandardAnalyzer CreateStandard() => new(Version, CharArraySet.EMPTY_SET);
 
     /// <summary>
     /// Resolves a predefined analyzer name, or null when the name is not one Azure publishes.
@@ -104,7 +114,7 @@ public static class AnalyzerHelper
             // Language-neutral. "standard" is not in the formal enum, but Azure's analyzer
             // documentation uses the bare spelling in its examples and lists it as another name
             // for standard.lucene, so both are accepted.
-            "standard" or "standard.lucene" => new StandardAnalyzer(Version),
+            "standard" or "standard.lucene" => CreateStandard(),
 
             // Folds accented characters to their ASCII equivalents before standard analysis, so
             // that "resume" matches "résumé".
